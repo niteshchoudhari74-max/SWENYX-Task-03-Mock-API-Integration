@@ -1,0 +1,15 @@
+Run time: 2026-12-22T13:41:50.290Z
+Node: v22.24.0
+PASS | T00 | 24 services, mock-input.json se match | observed: HTTP 200, 24 services
+PASS | T00b | CSV loader chalta hai | observed: 24 rows
+PASS | T01 | Normal booking | observed: HTTP 201 {"booking":{"booking_id":"BOOKING-0001","customer_name":"Test User","service_id":"SERVICE-0001","service_name":"Sample A","slot":"11:00","price":306}}
+PASS | T02a | Empty body | observed: HTTP 400 {"error":"Body empty hai ya JSON galat hai."}
+PASS | T02b | Empty name | observed: HTTP 400 {"error":"Missing fields: customer_name"}
+PASS | T02c | Missing slot | observed: HTTP 400 {"error":"Missing fields: slot"}
+PASS | T03a | Wrong slot | observed: HTTP 422 {"error":"Is service ka slot sirf 09:00 hai."}
+PASS | T03b | Unknown service | observed: HTTP 404 {"error":"Ye service_id exist nahi karta."}
+PASS | T03c | Duplicate booking | observed: HTTP 409 {"error":"Ye service ka slot pehle hi book ho chuka hai."}
+PASS | T03d | Invalid name | observed: HTTP 400 {"error":"Name 2-50 characters ka ho, sirf English letters aur space."}
+PASS | T03e | null JSON | observed: HTTP 400 {"error":"Request body ek JSON object honi chahiye."}
+PASS | T04 | CSV missing value | observed: CSV row 2 mein value missing hai
+Total: 12, Failed: 0

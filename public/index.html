@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Service Booking</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>Service Booking</h1>
+    <p>Practice project: all data is synthetic. Please use a dummy name.</p>
+  </header>
+
+  <main>
+    <p id="status" role="status">Loading services...</p>
+    <button id="retry" hidden>Try again</button>
+    <section id="services" class="grid"></section>
+  </main>
+
+  <!-- Book Now dabane par ye popup khulta hai -->
+  <dialog id="bookingDialog">
+    <form id="bookingForm" novalidate>
+      <h2 id="formTitle">Book service</h2>
+
+      <label for="customerName">Your name (dummy)</label>
+      <input id="customerName" type="text" maxlength="50" placeholder="Test User" autocomplete="off">
+
+      <label for="slot">Time slot</label>
+      <select id="slot"></select>
+
+      <p id="formError" class="error" role="alert"></p>
+
+      <div class="actions">
+        <button type="button" id="cancel" class="secondary">Cancel</button>
+        <button type="submit" id="confirm">Confirm booking</button>
+      </div>
+    </form>
+
+    <div id="confirmation" hidden>
+      <h2 class="success">Booking confirmed ✓</h2>
+      <p id="confirmationText"></p>
+      <button type="button" id="done">Done</button>
+    </div>
+  </dialog>
+
+  <script src="/app.js"></script>
+</body>
+</html>

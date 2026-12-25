@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,"POST valid name, SERVICE-0001, slot 11:00: HTTP 201 and confirmation","HTTP 201, BOOKING-0001; confirmation shown in browser",PASS,evidence/api-test-log.txt (T01); evidence/06-confirmation.png
+T02,Missing or empty input,Empty body/name/slot rejected (HTTP 400 or form message),"HTTP 400 for empty body, empty name, missing slot; form showed name and slot messages",PASS,evidence/api-test-log.txt (T02a-c); evidence/ui-test-log.txt (U03-U04); evidence/03-empty-input.png
+T03,Constraint violation,"Wrong slot 422, unknown service 404, duplicate 409, invalid name 400","HTTP 422, 404, 409, 400 as expected; wrong slot message shown in browser",PASS,evidence/api-test-log.txt (T03a-d); evidence/04-invalid-slot.png

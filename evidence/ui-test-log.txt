@@ -1,0 +1,10 @@
+Headless Chromium (automated, Playwright)
+PASS | U01 loading services | Loading services...
+PASS | U02 cards and buttons | 24 cards, 24 Book Now buttons
+PASS | U03 empty name | Please enter your name.
+PASS | U04 slot not selected | Please select a time slot.
+PASS | U05 wrong slot | Is service ka slot sirf 11:00 hai.
+PASS | U06 booking loading | Booking..., disabled=True
+PASS | U07 confirmation | BOOKING-0001: Test User, Sample A (SERVICE-0001) at 11:00. Price: 306
+PASS | U08 mobile width 375 | page width 375px
+PASS | U09 JavaScript errors | 0 errors
